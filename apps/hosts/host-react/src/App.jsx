@@ -1,5 +1,12 @@
 import React, { Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
+import {
+  BrowserRouter,
+  NavLink,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
 import * as TooltipPrimitive from '@radix-ui/react-tooltip'
 import { RemoteErrorBoundary } from './components/RemoteErrorBoundary'
 import RemoteComponent from './components/RemoteComponent'
@@ -172,6 +179,27 @@ function ComponentsDemoPage() {
   )
 }
 
+function AngularRemotePage() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const subPath = location.pathname.replace(/^\/angular-page/, '') || '/'
+
+  return (
+    <RemoteComponent
+      remote="remoteAngular12"
+      component="RemoteRouter"
+      props={{
+        routePath: subPath,
+        onNavigate: (nextPath) => {
+          const target =
+            nextPath === '/' ? '/angular-page' : `/angular-page${nextPath}`
+          if (location.pathname !== target) navigate(target)
+        },
+      }}
+    />
+  )
+}
+
 export default function App() {
   useEffect(() => {
     if (!sessionStorage.getItem('token')) {
@@ -208,6 +236,9 @@ export default function App() {
                 <NavLink to="/feature" className={navClass}>
                   Feature Routes
                 </NavLink>
+                <NavLink to="/angular-page" className={navClass}>
+                  Angular Page
+                </NavLink>
                 <NavLink to="/docs" className={navClass}>
                   Docs
                 </NavLink>
@@ -218,6 +249,7 @@ export default function App() {
           <main className="mx-auto max-w-4xl px-6 py-6">
             <Routes>
               <Route path="/" element={<ComponentsDemoPage />} />
+              <Route path="/angular-page/*" element={<AngularRemotePage />} />
               <Route path="/docs" element={<DocsPage />} />
               <Route
                 path="/feature/*"

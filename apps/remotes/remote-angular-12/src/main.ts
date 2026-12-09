@@ -1,10 +1,6 @@
-import { mount } from './exposes/mountAdapter'
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic'
+import { AppModule } from './app/app.module'
 
-const root = document.getElementById('app')
-if (root) {
-  mount(root, 'StatusCard', {
-    hostName: 'Standalone',
-    selectedCount: 2,
-    onAction: (e: any) => console.log('Event:', e),
-  })
-}
+platformBrowserDynamic()
+  .bootstrapModule(AppModule)
+  .catch((err) => console.error(err))
