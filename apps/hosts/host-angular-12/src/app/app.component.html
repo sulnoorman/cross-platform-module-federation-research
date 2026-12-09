@@ -1,0 +1,146 @@
+<div class="ng12-shell">
+  <header class="ng12-header">
+    <div class="ng12-header-inner">
+      <div class="ng12-brand">
+        <mat-icon class="ng12-brand-icon">hub</mat-icon>
+        <div>
+          <h1>host-angular-12 (Angular 12 Host)</h1>
+          <p class="ng12-subtitle">
+            Port 4202 → Remotes: React (:5174) · Vue (:5176) · Angular 19 (:4203)
+          </p>
+        </div>
+      </div>
+      <nav class="ng12-nav">
+        <a
+          href="/"
+          class="ng12-nav-link"
+          [class.ng12-nav-link-active]="!isDocsPage"
+          (click)="navigate($event, '/')"
+        >
+          Demo
+        </a>
+        <a
+          href="/docs"
+          class="ng12-nav-link"
+          [class.ng12-nav-link-active]="isDocsPage"
+          (click)="navigate($event, '/docs')"
+        >
+          Docs
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ng12-main">
+    <app-docs-page *ngIf="isDocsPage"></app-docs-page>
+
+    <ng-container *ngIf="!isDocsPage">
+    <!-- Panel Uji Kebocoran Styling Vanilla CSS + mat-icon -->
+    <section class="ng12-card ng12-probe-card">
+      <div class="ng12-probe-title">
+        <mat-icon class="ng12-probe-icon">palette</mat-icon>
+        <h2>Simulasi Styling Kantor (Vanilla CSS + mat-icon)</h2>
+      </div>
+      <p>
+        Blok ini menggunakan <strong>Vanilla CSS</strong> (heading
+        <code>h1</code>/<code>h2</code>, <code>p</code>, tombol biasa, border,
+        dan <code>&lt;mat-icon&gt;</code>) untuk menguji apakah
+        <em>Tailwind v4 Preflight</em> dari <code>remote-react</code> bocor dan
+        merusak margin, ukuran font, background <code>body</code>, atau posisi
+        ikon.
+      </p>
+      <div class="ng12-probe-row">
+        <span class="ng12-chip">
+          <mat-icon>check_circle</mat-icon>
+          mat-icon inline
+        </span>
+        <span class="ng12-chip">
+          <mat-icon>groups</mat-icon>
+          Terpilih: {{ selectedItems.length }}
+        </span>
+        <span class="ng12-chip ng12-chip-warn">
+          <mat-icon>warning_amber</mat-icon>
+          Cek DevTools: &lt;style id="remote-react-styles"&gt;
+        </span>
+      </div>
+    </section>
+
+    <!-- Panel Demo Remote React -->
+    <section class="ng12-card">
+      <div class="ng12-card-header">
+        <div>
+          <h2>Component-Level Remote Demo</h2>
+          <p class="ng12-muted">
+            Mengonsumsi <code>remoteReact/DirectoryPickerModal</code> &amp;
+            <code>remoteReact/DirectoryItemRow</code> lewat
+            <code>&lt;app-react-wrapper&gt;</code> (NgModule + Zone.js).
+          </p>
+        </div>
+
+        <button type="button" class="ng12-btn-primary" (click)="openModal()">
+          <mat-icon class="ng12-btn-icon">group_add</mat-icon>
+          <span>Pilih Anggota (Remote Modal)</span>
+        </button>
+      </div>
+
+      <div class="ng12-list-section">
+        <div class="ng12-list-label">
+          Item Terpilih ({{ selectedItems.length }})
+        </div>
+
+        <div *ngIf="selectedItems.length === 0" class="ng12-empty-state">
+          Belum ada item dipilih.
+        </div>
+
+        <div *ngIf="rowList.length > 0" class="ng12-item-list">
+          <app-remote-component
+            *ngFor="let row of rowList; trackBy: trackById"
+            remote="remoteReact"
+            component="DirectoryItemRow"
+            [props]="row.props"
+          ></app-remote-component>
+        </div>
+
+        <app-remote-component
+          remote="remoteReact"
+          component="DirectoryPickerModal"
+          [props]="modalProps"
+        ></app-remote-component>
+      </div>
+    </section>
+
+    <!-- Multi-Framework Remotes: Vue 3 + Angular 19 Zoneless -->
+    <section class="ng12-card">
+      <h2>Multi-Framework Remotes di Host Angular 12</h2>
+      <p class="ng12-muted">
+        Mengonsumsi <strong>Vue 3 (:5176)</strong> &amp;
+        <strong>Angular 19 Zoneless (:4203)</strong> menggunakan wrapper yang
+        sama tanpa konflik <code>zone.js</code>.
+      </p>
+      <div class="ng12-cross-grid">
+        <app-remote-component
+          remote="remoteVue"
+          component="VueActivityCard"
+          [props]="vueProps"
+        ></app-remote-component>
+        <app-remote-component
+          remote="remoteAngular"
+          component="NgMetricWidget"
+          [props]="angularProps"
+        ></app-remote-component>
+      </div>
+      <div *ngIf="eventLog.length > 0" class="ng12-event-log">
+        <div class="ng12-event-log-title">
+          Event Diterima oleh Host Angular 12 dari Remote:
+        </div>
+        <ul class="ng12-event-log-list">
+          <li *ngFor="let ev of eventLog">
+            [{{ ev.timestamp }}] <strong>{{ ev.source }}</strong> →
+            {{ ev.summary }}
+          </li>
+        </ul>
+      </div>
+    </section>
+    </ng-container>
+  </main>
+</div>

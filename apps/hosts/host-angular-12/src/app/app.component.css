@@ -1,0 +1,253 @@
+.ng12-shell {
+  min-height: 100vh;
+}
+
+.ng12-header {
+  background-color: #ffffff;
+  border-bottom: 2px solid #3f51b5;
+}
+
+.ng12-header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ng12-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ng12-brand-icon {
+  color: #3f51b5;
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.ng12-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.ng12-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ng12-nav-link {
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.ng12-nav-link:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.ng12-nav-link-active {
+  background-color: #3f51b5;
+  color: #ffffff;
+}
+
+.ng12-nav-link-active:hover {
+  background-color: #303f9f;
+  color: #ffffff;
+}
+
+.ng12-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #e8eaf6;
+  color: #283593;
+  border: 1px solid #c5cae9;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ng12-badge-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.ng12-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ng12-card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.ng12-probe-card {
+  border-left: 4px solid #3f51b5;
+}
+
+.ng12-probe-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ng12-probe-title h2 {
+  margin: 0;
+}
+
+.ng12-probe-icon {
+  color: #3f51b5;
+}
+
+.ng12-probe-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.ng12-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.ng12-chip mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #3f51b5;
+}
+
+.ng12-chip-warn {
+  background-color: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.ng12-chip-warn mat-icon {
+  color: #d97706;
+}
+
+.ng12-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ng12-muted {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.ng12-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid #303f9f;
+  border-radius: 6px;
+  background-color: #3f51b5;
+  color: #ffffff;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ng12-btn-primary:hover {
+  background-color: #303f9f;
+}
+
+.ng12-btn-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.ng12-list-section {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ng12-list-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+
+.ng12-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ng12-empty-state {
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.ng12-cross-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.ng12-event-log {
+  margin-top: 14px;
+  border-radius: 6px;
+  background-color: #111827;
+  color: #f3f4f6;
+  padding: 12px 14px;
+  font-size: 12px;
+}
+
+.ng12-event-log-title {
+  font-weight: 600;
+  color: #34d399;
+}
+
+.ng12-event-log-list {
+  margin: 6px 0 0 0;
+  padding-left: 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

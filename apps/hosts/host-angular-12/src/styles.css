@@ -1,0 +1,36 @@
+/* Vanilla CSS global khas proyek Angular 12 eksisting */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+/* Sengaja memakai elemen tag biasa (h1, h2, p, ul) untuk menguji apakah
+   Tailwind v4 Preflight dari remote-react menimpa gaya default / Vanilla CSS */
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+p {
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  background-color: #e5e7eb;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
